@@ -30,3 +30,15 @@ mimo-v2.5-free > laguna-s-2.1-free
     on every one (account-wide free quota exhausted). Fallback config intentionally left at the paid
     `deepseek-v4.1-flash`; `needfix=no`. No flip performed.
   - Both meter scripts re-run after edits: exit 0, no unknown-model warnings.
+- **2026-11-30** — Only real diff: `kimi-k2.7-code` dropped from `zen/go/v1` (paid 37→36); it is still
+  listed on zen/v1, so historical rate rows stay valid — `GO_RATES`/`GO_MODEL_MONTHLY` entries kept.
+  - ⚠️ `~/.hermes/config.yaml` line 10 still has model alias `code: kimi-k2.7-code` → a request asking
+    for model `code` against go/v1 now hits a vanished model. NOT remapped (routing change needs owner
+    approval). Candidates: `kimi-k3` ($3/$15, 15/mo) or `kimi-k3.1-pro` ($2/$10, 15/mo, 110 req/5h).
+  - `fallback=ALL-DEAD` again: probed all 10 live `-free` models → 429 `FreeUsageLimitError`
+    (account-wide quota still exhausted, unchanged since 11-28). The 5 stale names in
+    `go_probe.py` FALLBACK_ORDER (`nemotron-3-ultra-free`, `hy3-free`, `deepseek-v4-flash-free`,
+    `mimo-v2.5-free`, `laguna-s-2.1-free`) return 400 "Model is unavailable" → the probe can never
+    find a healthy free fallback until that list is refreshed to live names. Left as-is pending approval.
+  - Verified active/fallback model `deepseek-v4.1-flash` on zen/v1: HTTP 200. `needfix=no`, no flip.
+  - Both meter scripts re-run: exit 0, no unknown-model warnings.
