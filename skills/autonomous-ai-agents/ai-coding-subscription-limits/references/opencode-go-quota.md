@@ -42,3 +42,21 @@ mimo-v2.5-free > laguna-s-2.1-free
     find a healthy free fallback until that list is refreshed to live names. Left as-is pending approval.
   - Verified active/fallback model `deepseek-v4.1-flash` on zen/v1: HTTP 200. `needfix=no`, no flip.
   - Both meter scripts re-run: exit 0, no unknown-model warnings.
+- **2026-11-30 (later tick)** — paid 36→35: `hungerg-free` dropped from `zen/go/v1` (it was already
+  unusable — never on the free tier or zen/v1) and `step-5-preview` retired in favour of `step-5`.
+  - Priced `step-5` in BOTH meter scripts as `(1.00, 2.70, 0.10, 0.0)` — **`# GUESS`**, carried over from
+    the verified 10-15 `step-5-preview` rates (same-family graduation). The docs source
+    `raw.githubusercontent.com/anomalycha/opencode/main/packages/web/src/content/docs/go.mdx` returned
+    **HTTP 404**, so no live rate check was possible — re-verify when that path moves.
+    `step-5-preview` / `hungerg-free` entries kept for historical rows.
+  - Free tier still fully down: probed all 10 live `-free` models → 429 `FreeUsageLimitError`
+    (account-wide free quota, unchanged). Fallback config untouched — it sits on the paid
+    `deepseek-v4.1-flash`, which is the active model and healthy; `needfix=no`, no flip performed.
+  - Both meter scripts re-run after the edit: exit 0, no unknown-model warnings.
+- **2026-11-30 (third tick)** — zen catalog 109→108: `kimi-k2.7-code` now gone from zen/v1 as well
+  (it had already left zen/go/v1); fully retired upstream. `paid35` unchanged, so no rate work —
+  `GO_RATES`/`GO_MODEL_MONTHLY` rows for it kept for historical usage. The `code:` alias note above
+  stands and is now more urgent (name no longer resolves anywhere).
+  - Free tier still fully down: probed all 10 live `-free` models → 429 `FreeUsageLimitError` each
+    (account-wide quota, unchanged since 11-28). Fallback config untouched (paid `deepseek-v4.1-flash`,
+    verified HTTP 200 on zen/v1 this tick); `needfix=no`, no flip.
