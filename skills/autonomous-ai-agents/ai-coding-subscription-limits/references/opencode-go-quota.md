@@ -60,3 +60,18 @@ mimo-v2.5-free > laguna-s-2.1-free
   - Free tier still fully down: probed all 10 live `-free` models → 429 `FreeUsageLimitError` each
     (account-wide quota, unchanged since 11-28). Fallback config untouched (paid `deepseek-v4.1-flash`,
     verified HTTP 200 on zen/v1 this tick); `needfix=no`, no flip.
+- **2026-12-01** — zen 108→107 + catalog swap: `beam-free` **retired upstream** (gone from zen/v1,
+  zen/go/v1 and the `-free` list — it was the last entry in the monitor's `FALLBACK_ORDER`) and
+  `beam-contributor` took its slot on the paid catalog (paid35 count unchanged).
+  - Priced `beam-contributor` as `(0.0, 0.0, 0.0, 0.0)` in BOTH meter scripts — **not a guess**: the
+    rendered docs (https://opencode.ai/docs/go) state plainly "Beam Contributor: Free". Live probes
+    agree it is not usable by us yet: `zen/v1` → 400 "Model is unavailable"; `zen/go/v1` → 400
+    `Every provider serving this model trains on request data. Turn on "Allow paid endpoints that
+    train on request data"`. That toggle is a **workspace privacy decision** — NOT flipped autonomously.
+  - Docs note: the old raw GitHub `go.mdx` path is HTTP **404** (it returns a 14-byte 404 body), so
+    price checks now go through the rendered `https://opencode.ai/docs/go` HTML instead.
+  - Free tier still fully dead, no change in cause: 5 live `-free` models probed → 429
+    `FreeUsageLimitError` (account-wide free quota exhausted). `fallback=ALL-DEAD` therefore persists
+    but is cosmetic: the configured fallback is the paid `deepseek-v4.1-flash`, verified HTTP 200 on
+    zen/v1. `needfix=no`, no flip.
+  - Both meter scripts re-run after the edit: exit 0, no unknown-model warnings.
