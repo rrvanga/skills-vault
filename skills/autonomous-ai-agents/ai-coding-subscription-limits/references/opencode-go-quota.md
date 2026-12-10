@@ -75,3 +75,46 @@ mimo-v2.5-free > laguna-s-2.1-free
     but is cosmetic: the configured fallback is the paid `deepseek-v4.1-flash`, verified HTTP 200 on
     zen/v1. `needfix=no`, no flip.
   - Both meter scripts re-run after the edit: exit 0, no unknown-model warnings.
+- **2026-12-04** — paid 35→37: `glm-5.4` and `minimax-m4` added to `zen/go/v1`. zen/v1 count unchanged (107).
+  - Priced both by sibling analogy in BOTH meter scripts, each marked `# GUESS`: `glm-5.4` =
+    `(1.40, 4.40, 0.26, 0.0)` (~`glm-5.3`), `minimax-m4` = `(0.30, 1.20, 0.06, 0.0)` (~`minimax-m3`).
+    Raw `go.mdx` docs path still HTTP 404 → no live rate cross-check; re-verify when docs move.
+    `GO_MODEL_MONTHLY`/`PER_MODEL_REQ_CAPS` deliberately NOT filled for these two (tier/cap unknown —
+    do not invent request caps); GO_RATES is what the dollar meter uses.
+  - `fallback=ALL-DEAD` again: probed all 9 live `-free` models (browser-UA curl, 5 tokens) → 429
+    `FreeUsageLimitError` on every one (account-wide free quota, exhausted since 11-28). No flip possible;
+    fallback chain untouched — entry 1 is the paid `deepseek-v4.1-flash` on zen/v1 (active model, healthy);
+    `needfix=no`. Note entry 2 is the stale local `custom` leg `gemma-4-12b-it-Q4_K_M` on :8081 (not installed).
+  - Both meter scripts re-run after the edit: exit 0, no unknown-model warnings.
+- **2026-12-04 (later tick)** — zen/v1 107→108: new free-tier ID **`subq-savant-1.4-free`** (free list 9→10).
+  Paid catalog unchanged (37) → no new pricing needed.
+  - Rule-4 evaluation of the newcomer: browser-UA curl, 1-token completion → **429 `FreeUsageLimitError`**
+    (same account-wide free quota exhaustion as every other `-free` model, unchanged since 11-28). Not
+    switchable; no fallback flip. Re-probed the whole live free set (10 IDs) — all 429, cause is quota, not health.
+  - Fallback chain untouched: entry 1 = paid `deepseek-v4.1-flash` on zen/v1, verified **HTTP 200** this tick
+    (so `needfix=no`, and ALL-DEAD is cosmetic). Entry 2 remains the stale local `custom` leg on :8081 (not installed).
+  - Standing cleanup candidate (still pending approval, unchanged): monitor `FALLBACK_ORDER` in
+    `~/.hermes/scripts/adaptive_monitor.py` still lists retired `glm-5.3-flash-free` / `beam-free` and omits
+    5 live free IDs (`hy4-flash-free`, `iceman-free`, `jev-1.13-free`, `seaglass-alpha-free`, `subq-savant-1.4-free`).
+    Harmless while quota is exhausted; needs a re-write before the free tier can ever win selection again.
+  - No script edits this tick (nothing new to price).
+- **2026-12-06** — big catalog rotation, free tier still quota-dead (no new pricing done — see why):
+  - `paid37`→`paid38`, zen 108→**109**; free list 10→**11** (`tinsel-alpha-free` new; also live:
+    `deepseek-v4.1-flash-free, flint-40b-free, hy4-flash-free, iceman-free, jev-1.13-free,
+    mimo-v2.6-flash-free, nemotron-3.5-lightning-free, nemotron-3.5-super-vl-free,
+    seaglass-alpha-free, subq-savant-1.4-free`).
+  - Probed **all 11** live free IDs (browser-UA curl, 5 tokens) → **429 `FreeUsageLimitError`** on every one.
+    Cause unchanged since 11-28: account-wide free quota exhausted, not model health. No flip possible/applicable.
+  - Fallback chain untouched: entry 1 = paid `deepseek-v4.1-flash` on zen/v1, verified **HTTP 200** this tick →
+    `needfix=no`, so `fallback=ALL-DEAD` is cosmetic. Entry 2 still the stale local `custom` leg (:8081, not installed).
+  - Rate tables: **no edits.** `raw go.mdx` = HTTP 404 (14-byte body) again, so no verified source for the
+    grown paid catalog; both meter scripts run clean (`exit 0`, **no unknown-model warnings**) → nothing in
+    observed usage is being mispriced. Several paid IDs changed this tick (new SKUs + renames); pricing them
+    by analogy alone would be guesswork at this volume → deferred, flagged for the owner with a working docs URL.
+  - Standing cleanup still pending approval: `adaptive_monitor.py` `FALLBACK_ORDER` lists retired
+    `glm-5.3-flash-free` / `beam-free` and omits 6 live IDs (`hy4-flash-free`, `iceman-free`, `jev-1.13-free`,
+    `seaglass-alpha-free`, `subq-savant-1.4-free`, `tinsel-alpha-free`). Harmless while quota is dead.
+  - Monitor quirk noticed: in `adaptive_monitor.py`, a model that 429s while an *expired* ban entry still
+    exists never gets its ban timestamp refreshed ("already banned -> keep"), so `go_fallback_state.json`
+    shows month-old ban epochs while every tick re-probes. Cosmetic, no behaviour change.
+
