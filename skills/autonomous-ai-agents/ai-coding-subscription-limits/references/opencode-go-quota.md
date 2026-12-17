@@ -156,4 +156,9 @@ mimo-v2.5-free > laguna-s-2.1-free
   - `free=` **unchanged** (10 IDs); `paid37` **unchanged (37)** ⇒ no pricing edits in either script. Both scripts re-run after the change: `token_usage_report.py` **exit 0**, no unknown-model warnings (5h 3.5% · 7d 2.5% · 30d 4.1%).
   - `fallback=ALL-DEAD` again **quota-only**, not health: probed all **10** live free IDs (browser-UA curl, 5 completion tokens) → **429 `FreeUsageLimitError`** on every one, `retry-after: 17941` at 19:00 UTC ⇒ ~**23:59 UTC = 00:00 UTC** — seventh independent confirmation of the daily UTC-midnight free-bucket reset. Bucket stays spent for the remainder of each UTC day; probing cannot recover it mid-window, so `ALL-DEAD` here is cosmetic (`needfix=no`).
   - Fallback chain re-verified, **no config change**: entry 1 paid `deepseek-v4.1-flash` @ zen/v1 → **HTTP 200** live completion (`billing_source=balance`, $0.00000636). Entry 2 still the stale local `custom` leg (:8081, `llama-server` not installed).
+- **2026-12-15 (Go adaptive monitor)** — `paid37`→**38**: new paid chat SKU **`deepseek-v4.1-flash-fast`** ("DeepSeek V4.1 Flash 1214 Fast", 1M ctx, release 2026-12-15).
+  - Priced into **both** scripts from the live go/v1 models API `cost` block: base **$0.30 in / $1.20 out / $0.006 cache-read**, 2× peak multiplier (same 01:00-04:00 & 06:00-10:00 UTC Mon-Fri windows) → 0.792/0.208 blend **0.3624 / 1.4496 / 0.007248**, cache-write 0. `DS_PEAK_TIERS` pair added. Monthly cap **$20** base Go (go-plus $80) per API `go.monthly_usage`.
+  - `PER_MODEL_REQ_CAPS` entry `8670` is **# GUESS** (scaled from deepseek-v4.1-flash's 34,670 req/5h by $20/$80; no docs row yet).
+  - Both scripts re-run: **exit 0**, no unknown-model warnings (5h 0.4% · 7d 2.7% · 30d 3.7%).
+  - `fallback=ALL-DEAD` remains **quota-only**: all 10 live free IDs probed → **429 `FreeUsageLimitError`**. No config change; configured paid `deepseek-v4.1-flash` healthy (`needfix=no`).
 
